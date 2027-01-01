@@ -1,0 +1,28 @@
+name: Build ToolVDS Dylib
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Theos
+        run: |
+          git clone --recursive https://github.com/theos/theos.git ~/theos
+          echo "THEOS=$HOME/theos" >> $GITHUB_ENV
+
+      - name: Build Tweak (.dylib)
+        run: |
+          make THEOS_PACKAGE_SCHEME=rootless || make
+
+      - name: Find and Upload .dylib
+        uses: actions/upload-artifact@v4
+        with:
+          name: ToolVDS-dylib
+          path: .theos/obj/**/*.dylib
