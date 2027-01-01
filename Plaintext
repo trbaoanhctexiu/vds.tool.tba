@@ -1,0 +1,8 @@
+Package: com.tbaoanh.vdstool
+Name: tool vds's tbao ah
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Tool vds's tbao ah
+Maintainer: tbao anh
+Author: tbao anh
+Section: Tweaks
